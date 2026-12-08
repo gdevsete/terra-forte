@@ -1,0 +1,9 @@
+# Local configuration and secrets
+**/api/config.local.php
+**/.env
+**/.env.*
+
+# Local/editor and operating-system files
+.DS_Store
+Thumbs.db
+.vscode/

@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Campo Forte Agro | Soluções para o campo</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet">
+
+  <!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '2844263302619726');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=2844263302619726&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-top">
+    <div class="container top-inner">
+      <span>Atendimento direto com quem conhece o campo</span>
+      <a href="tel:+5564999896112">(64) 99989-6112</a>
+    </div>
+  </div>
+
+  <nav class="navbar" aria-label="Navegação principal">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand" aria-label="Campo Forte Agro — início">
+        <span class="brand-mark" aria-hidden="true">CF</span>
+        <span class="brand-copy">
+          <strong>Campo Forte <em>Agro</em></strong>
+          <small>Parceria de quem vive o campo</small>
+        </span>
+      </a>
+
+      <div class="nav-links">
+        <a href="#produtos">Produtos</a>
+        <a href="#localizacoes">Onde atendemos</a>
+        <a class="nav-whatsapp" href="https://wa.me/5564999896112" target="_blank" rel="noopener">
+          <i class="mi">chat</i> Fale com a equipe
+        </a>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<main>
+  <section class="hero">
+    <img class="hero-photo" src="assets/campo-forte-soja.jpg" alt="Plantação de soja no Rio Grande do Sul, Brasil" fetchpriority="high">
+    <div class="hero-overlay"></div>
+    <div class="container hero-content">
+      <div class="hero-copy">
+        <div class="eyebrow"><span></span> CAMPO FORTE AGRO · NOVO PLANALTO, GO</div>
+        <h1>O trabalho no campo<br>merece <em>bons parceiros.</em></h1>
+        <p>Produtos para cada etapa da sua rotina rural, com atendimento próximo e conversa sem rodeios.</p>
+
+        <div class="hero-actions">
+          <a href="#produtos" class="hero-primary">Conheça o catálogo <i class="mi">arrow_downward</i></a>
+          <a href="https://wa.me/5564999896112" target="_blank" rel="noopener" class="hero-secondary">
+            <i class="mi">chat</i> Converse com a equipe
+          </a>
+        </div>
+
+        <div class="trust-row">
+          <span>Revenda Belgo</span>
+          <span>Pagamento na entrega</span>
+          <span>Atendimento pelo WhatsApp</span>
+        </div>
+      </div>
+      <div class="hero-caption">Plantação de soja · Rio Grande do Sul</div>
+    </div>
+  </section>
+
+  <section class="benefits">
+    <div class="container benefits-grid">
+      <div class="benefit"><span class="benefit-number">01</span><div><strong>Gente de verdade para atender</strong><small>Tire dúvidas com a nossa equipe antes de pedir.</small></div></div>
+      <div class="benefit"><span class="benefit-number">02</span><div><strong>Pedido simples e direto</strong><small>Escolha o produto e informe como podemos falar com você.</small></div></div>
+      <div class="benefit"><span class="benefit-number">03</span><div><strong>Pagamento na entrega</strong><small>Pix, dinheiro ou cartão, conforme combinado.</small></div></div>
+    </div>
+  </section>
+
+  <section class="catalog container" id="produtos">
+    <div class="catalog-head">
+      <div>
+        <span class="section-kicker">CATÁLOGO CAMPO FORTE</span>
+        <h2>Encontre o que faz falta na sua propriedade.</h2>
+        <p>Explore por categoria ou procure direto pelo nome, marca ou tipo de produto.</p>
+      </div>
+      <div class="catalog-edition" aria-hidden="true">
+        <span>SELEÇÃO</span>
+        <strong>01 <i>/</i> CF</strong>
+      </div>
+    </div>
+
+    <div class="catalog-layout">
+      <aside class="catalog-sidebar" aria-label="Filtros do catálogo">
+        <div class="filter-panel">
+          <div class="filter-panel-heading">
+            <span class="filter-overline">NAVEGAR PELO CATÁLOGO</span>
+            <h3>O que você procura?</h3>
+          </div>
+
+          <label class="catalog-search">
+            <i class="mi" aria-hidden="true">search</i>
+            <input id="product-search" type="search" placeholder="Produto, marca..." aria-label="Buscar produtos">
+            <kbd>/</kbd>
+          </label>
+
+          <div class="category-heading">
+            <span>CATEGORIAS</span>
+            <span class="category-heading-line"></span>
+          </div>
+          <div class="category-list" id="category-list">
+            <button class="category-option active" type="button" data-filter="todos" aria-pressed="true">
+              <span class="category-option-name"><i class="mi" aria-hidden="true">apps</i> Todos os produtos</span>
+              <span class="category-option-count" id="all-products-count">0</span>
+            </button>
+          </div>
+
+          <a class="catalog-help" href="https://wa.me/5564999896112" target="_blank" rel="noopener">
+            <span class="catalog-help-icon"><i class="mi" aria-hidden="true">support_agent</i></span>
+            <span><strong>Precisa de uma indicação?</strong><small>Converse com a nossa equipe</small></span>
+            <i class="mi catalog-help-arrow" aria-hidden="true">north_east</i>
+          </a>
+        </div>
+      </aside>
+
+      <div class="catalog-results">
+        <div class="results-toolbar">
+          <div class="results-summary">
+            <span class="results-mark"></span>
+            <span id="product-count" aria-live="polite"></span>
+          </div>
+          <label class="sort-control">
+            <span>Ordenar por</span>
+            <select id="product-sort" aria-label="Ordenar produtos">
+              <option value="featured">Recomendados</option>
+              <option value="price-asc">Menor preço</option>
+              <option value="price-desc">Maior preço</option>
+              <option value="name">Nome do produto</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="products-grid" id="products-grid"></div>
+        <div class="empty-products" id="empty-products" hidden>
+          <span class="empty-products-icon"><i class="mi" aria-hidden="true">search_off</i></span>
+          <strong>Não encontramos esse produto.</strong>
+          <p>Tente outro termo ou limpe os filtros para ver o catálogo completo.</p>
+          <button type="button" id="clear-filters">Limpar busca e filtros</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="locations" id="localizacoes">
+    <div class="container">
+      <div class="locations-head">
+        <span class="section-kicker">PERTO DE QUEM PRODUZ</span>
+        <h2>Atendimento em várias regiões</h2>
+        <p>Fale com a equipe para confirmar condições e disponibilidade na sua localidade.</p>
+      </div>
+      <div class="locations-grid">
+        <div><i class="mi">place</i><strong>Amazonas</strong><span>Apuí</span></div>
+        <div><i class="mi">place</i><strong>Acre</strong><span>Gov. Guiomar e Brasiléia</span></div>
+        <div><i class="mi">place</i><strong>Brasília</strong><span>Granja do Torto</span></div>
+        <div><i class="mi">place</i><strong>Rio Grande do Sul</strong><span>Capela de Santana</span></div>
+        <div><i class="mi">place</i><strong>Rio de Janeiro</strong><span>Santa Cruz</span></div>
+        <div><i class="mi">place</i><strong>Rondônia</strong><span>Urupá, Cujubim e Mirante da Serra</span></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer-new">
+  <div class="container footer-grid">
+    <div>
+          <a href="index.html" class="brand footer-brand">
+            <span class="brand-mark" aria-hidden="true">CF</span>
+            <span class="brand-copy"><strong>Campo Forte <em>Agro</em></strong><small>Parceria de quem vive o campo</small></span>
+      </a>
+          <p>Um catálogo feito para facilitar a sua compra e aproximar você de quem pode ajudar.</p>
+    </div>
+    <div>
+      <h3>Contato</h3>
+      <a href="tel:+5564999896112"><i class="mi">phone</i> (64) 99989-6112</a>
+      <a href="mailto:contatoagrotechgroup@gmail.com"><i class="mi">mail</i> Enviar e-mail</a>
+      <span><i class="mi">location_on</i> Novo Planalto - GO</span>
+    </div>
+    <div>
+      <h3>Atendimento</h3>
+      <a href="#produtos">Ver catálogo</a>
+      <a href="https://wa.me/5564999896112" target="_blank" rel="noopener">Chamar no WhatsApp</a>
+    </div>
+  </div>
+  <div class="container photo-credit">Foto: Tiago Fioreze / <a href="https://commons.wikimedia.org/wiki/File:PlantacaodeSoja.JPG" target="_blank" rel="noopener">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a>. Imagem exibida com recorte responsivo.</div>
+  <div class="container copyright">© 2026 Campo Forte Agro. Todos os direitos reservados. · CNPJ: 34.637.045/0001-93</div>
+</footer>
+
+<script src="js/produtos.js"></script>
+<script>
+(function(){
+  const grid = document.getElementById('products-grid');
+  const search = document.getElementById('product-search');
+  const count = document.getElementById('product-count');
+  const empty = document.getElementById('empty-products');
+  const sort = document.getElementById('product-sort');
+  const categoryList = document.getElementById('category-list');
+  const normalize = value => String(value).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  let activeFilter = 'todos';
+
+  function money(v){ return Number(v).toLocaleString('pt-BR',{style:'currency',currency:'BRL'}); }
+
+  function render(){
+    const q = normalize(search.value.trim());
+    const filtered = window.PRODUTOS.filter(p => {
+      const hay = normalize([p.nome,p.categoria,p.subcategoria,p.marca,p.descricao].join(' '));
+      const categoryOk = activeFilter === 'todos' ||
+        p.categoria === activeFilter ||
+        p.subcategoria === activeFilter;
+      return categoryOk && (!q || hay.includes(q));
+    });
+
+    count.textContent = filtered.length + (filtered.length === 1 ? ' produto' : ' produtos');
+    document.getElementById('all-products-count').textContent = window.PRODUTOS.length;
+    empty.hidden = filtered.length > 0;
+    grid.hidden = filtered.length === 0;
+
+    const sorted = [...filtered];
+    if (sort.value === 'price-asc') sorted.sort((a,b) => a.preco - b.preco);
+    if (sort.value === 'price-desc') sorted.sort((a,b) => b.preco - a.preco);
+    if (sort.value === 'name') sorted.sort((a,b) => a.nome.localeCompare(b.nome, 'pt-BR'));
+
+    grid.innerHTML = sorted.map(p => {
+      const discount = Math.max(0, Math.round((1 - p.preco / p.precoOriginal) * 100));
+      return `
+        <a class="product-card" href="produto.html?id=${encodeURIComponent(p.id)}">
+          <div class="product-image">
+            <div class="product-image-label">${p.categoria}</div>
+            ${discount ? `<span class="discount-badge">-${discount}%</span>` : ''}
+            <img src="${p.imagem}" alt="${p.nome}" loading="lazy" onerror="this.onerror=null;this.src=window.PRODUTO_PLACEHOLDER||'assets/placeholder.svg'">
+            <span class="product-image-link" aria-hidden="true"><i class="mi">north_east</i></span>
+          </div>
+          <div class="product-info">
+            <div class="product-category"><span>${p.subcategoria}</span><span class="product-category-dot">·</span><span>${p.marca}</span></div>
+            <h3>${p.nome}</h3>
+            <div class="product-price-row">
+              <div class="product-price-stack">
+                <span class="old-price">De ${money(p.precoOriginal)}</span>
+                <strong class="current-price">${money(p.preco)}</strong>
+              </div>
+              <span class="product-unit">${p.unidade || 'por unidade'}</span>
+            </div>
+            <div class="product-card-footer">
+              <span>Ver detalhes</span>
+              <span class="product-card-arrow" aria-hidden="true"><i class="mi">arrow_forward</i></span>
+            </div>
+          </div>
+        </a>`;
+    }).join('');
+  }
+
+  const categories = [...new Set(window.PRODUTOS.map(p => p.categoria))].sort((a,b) => a.localeCompare(b, 'pt-BR'));
+  categoryList.insertAdjacentHTML('beforeend', categories.map(category => {
+    const categoryCount = window.PRODUTOS.filter(p => p.categoria === category).length;
+    return `<button class="category-option" type="button" data-filter="${category}" aria-pressed="false">
+      <span class="category-option-name"><i class="mi" aria-hidden="true">chevron_right</i>${category}</span>
+      <span class="category-option-count">${categoryCount}</span>
+    </button>`;
+  }).join(''));
+
+  categoryList.addEventListener('click', function(event){
+    const option = event.target.closest('.category-option');
+    if(!option) return;
+    categoryList.querySelectorAll('.category-option').forEach(item => {
+      item.classList.remove('active');
+      item.setAttribute('aria-pressed', 'false');
+    });
+    option.classList.add('active');
+    option.setAttribute('aria-pressed', 'true');
+    activeFilter = option.dataset.filter;
+    render();
+  });
+  search.addEventListener('input', render);
+  sort.addEventListener('change', render);
+  document.addEventListener('keydown', function(event) {
+    const tagName = event.target && event.target.tagName;
+    if(event.key !== '/' || event.ctrlKey || event.metaKey ||
+      ['INPUT','TEXTAREA','SELECT'].includes(tagName)) return;
+    event.preventDefault();
+    search.focus();
+  });
+  empty.addEventListener('click', function(event) {
+    if(event.target.id !== 'clear-filters') return;
+    search.value = '';
+    activeFilter = 'todos';
+    const allOption = categoryList.querySelector('[data-filter="todos"]');
+    categoryList.querySelectorAll('.category-option').forEach(item => {
+      item.classList.toggle('active', item === allOption);
+      item.setAttribute('aria-pressed', String(item === allOption));
+    });
+    sort.value = 'featured';
+    render();
+  });
+  render();
+})();
+</script>
+</body>
+</html>

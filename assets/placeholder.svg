@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600">
+  <rect width="800" height="600" fill="#f1efe7"/>
+  <rect x="240" y="150" width="320" height="240" rx="18" fill="#e5e9df" stroke="#c3cabe" stroke-width="5"/>
+  <path d="M290 330l65-70 48 45 52-65 55 90" fill="none" stroke="#58735c" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="335" cy="215" r="20" fill="#58735c"/>
+  <text x="400" y="450" text-anchor="middle" font-family="Arial,sans-serif" font-size="28" font-weight="700" fill="#284b37">Campo Forte Agro</text>
+  <text x="400" y="485" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" fill="#6b7166">Imagem indisponível</text>
+</svg>

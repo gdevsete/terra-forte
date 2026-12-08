@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Produto | Campo Forte Agro</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet">
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '2844263302619726');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=2844263302619726&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->
+</head>
+<body class="inner-page">
+<header class="inner-header">
+  <div class="inner-nav inner-main">
+    <a href="index.html" class="inner-brand">
+      <div class="inner-brand-mark">CF</div>
+      <div><div class="inner-brand-name">Campo Forte <span>Agro</span></div><span class="inner-brand-sub">Parceria de quem vive o campo</span></div>
+    </a>
+    <nav class="inner-nav-links">
+      <a class="inner-nav-link" href="index.html#produtos">Produtos</a>
+      <a class="inner-nav-link" href="index.html#localizacoes">Localizações</a>
+      <a class="inner-nav-cta" href="https://wa.me/5564999896112" target="_blank" rel="noopener"><i class="mi">chat</i> Fale com a equipe</a>
+    </nav>
+  </div>
+</header>
+
+<main class="inner-main">
+  <a class="breadcrumb" href="index.html"><i class="mi" style="font-size:15px">arrow_back</i> Voltar para produtos</a>
+  <div id="product"></div>
+</main>
+
+<script src="js/produtos.js"></script>
+<script>
+(function(){
+ const id=new URLSearchParams(location.search).get('id');
+ const p=window.PRODUTOS.find(x=>x.id===id);
+ const root=document.getElementById('product');
+
+ if(!p){
+   root.innerHTML='<section class="inner-card success-card"><div class="success-icon"><i class="mi">search_off</i></div><h1>Produto não encontrado</h1><p>Esse produto não está disponível no catálogo.</p><div class="success-actions"><a href="index.html">Voltar ao catálogo</a></div></section>';
+   return;
+ }
+
+ if (typeof window.fbq === 'function') {
+   fbq('track', 'ViewContent', {
+     content_ids: [String(p.id)], content_name: p.nome, content_type: 'product',
+     content_category: p.categoria, value: Number(p.preco), currency: 'BRL'
+   });
+ }
+ const discount=Math.max(0,Math.round((1-p.preco/p.precoOriginal)*100));
+ const specs=Object.entries(p.specs||{}).map(([k,v])=>`
+   <div class="spec-item"><label>${k}</label><span>${v}</span></div>`).join('');
+
+ document.title=p.nome+' | Campo Forte Agro';
+ const sameCategory=window.PRODUTOS.filter(x=>x.id!==p.id&&x.categoria===p.categoria);
+ const otherCategories=window.PRODUTOS.filter(x=>x.id!==p.id&&x.categoria!==p.categoria);
+ const related=[...sameCategory,...otherCategories].slice(0,4);
+ const relatedHtml=related.map(x=>`
+   <a class="related-card" href="produto.html?id=${encodeURIComponent(x.id)}">
+     <div class="related-image"><img src="${x.imagem}" alt="${x.nome}" loading="lazy" onerror="this.onerror=null;this.src=window.PRODUTO_PLACEHOLDER||'assets/placeholder.svg'"><span>${x.categoria}</span></div>
+     <div class="related-info">
+       <div class="related-category">${x.subcategoria} · ${x.marca}</div>
+       <div class="related-name">${x.nome}</div>
+       <div class="related-price-row"><strong class="related-price">R$ ${x.preco.toFixed(2).replace('.',',')}</strong><span>Ver produto <i class="mi">arrow_forward</i></span></div>
+     </div>
+   </a>`).join('');
+ const imageGallery=(p.imagens||[]).length>1?`
+   <div class="product-image-gallery" role="group" aria-label="Outras imagens do produto">
+     ${p.imagens.map((src,i)=>`<button class="gallery-thumb${i===0?' active':''}" type="button" data-image="${src}" aria-label="Exibir imagem ${i+1} de ${p.nome}" aria-pressed="${i===0?'true':'false'}">
+       <img src="${src}" alt="" loading="lazy" onerror="this.onerror=null;this.src=window.PRODUTO_PLACEHOLDER||'assets/placeholder.svg'">
+     </button>`).join('')}
+   </div>`:'';
+
+ root.innerHTML=`
+   <section class="product-showcase">
+     <div class="product-gallery-panel">
+       <div class="product-gallery-main">
+         <div class="gallery-topline"><span>${p.categoria}</span><span class="gallery-stock"><i class="mi">check_circle</i> ${p.estoque?'Disponível':'Consulte disponibilidade'}</span></div>
+         <img id="mainProductImage" src="${p.imagem}" alt="${p.nome}" onerror="this.onerror=null;this.src=window.PRODUTO_PLACEHOLDER||'assets/placeholder.svg'">
+         <span class="gallery-index">CAMPO FORTE <i>·</i> ${p.marca}</span>
+       </div>
+       ${imageGallery}
+     </div>
+     <div class="product-details">
+       <div class="product-kicker">${p.categoria}<span> / </span>${p.subcategoria}</div>
+       <h1>${p.nome}</h1>
+       <div class="product-brand-line"><span class="brand-line-mark">CF</span><span>Selecionado pela equipe Campo Forte</span></div>
+       <p class="description">${p.descricao}</p>
+       <div class="detail-price-panel">
+         <div class="detail-price-heading"><span>PREÇO ESPECIAL</span><span class="detail-discount">-${discount}%</span></div>
+         <span class="product-price-old">De R$ ${p.precoOriginal.toFixed(2).replace('.',',')}</span>
+         <div class="product-price">R$ ${p.preco.toFixed(2).replace('.',',')} <small>${p.unidade || 'por unidade'}</small></div>
+       </div>
+       <div class="product-order-box">
+         <div class="quantity-row">
+           <label for="qty">Quantidade</label>
+           <div class="qty-control">
+             <button type="button" data-quantity="-1" aria-label="Diminuir quantidade">−</button>
+             <input id="qty" type="number" min="1" step="1" value="1" inputmode="numeric">
+             <button type="button" data-quantity="1" aria-label="Aumentar quantidade">+</button>
+           </div>
+         </div>
+         <div class="quantity-total"><span>Total estimado</span><strong id="product-total"></strong></div>
+         <button class="buy-button" id="buyButton" type="button"><i class="mi">shopping_bag</i> Fazer meu pedido <i class="mi buy-arrow">arrow_forward</i></button>
+       </div>
+       <div class="product-assurances">
+         <span><i class="mi">support_agent</i> Confirmação com vendedor</span>
+         <span><i class="mi">payments</i> Pagamento na entrega</span>
+       </div>
+     </div>
+   </section>
+
+   <section class="product-specifications">
+     <div class="specifications-heading"><div><span class="product-kicker">DETALHES</span><h2>Informações do produto</h2></div><p>Confira as características antes de solicitar.</p></div>
+     <div class="specs-box">${specs}</div>
+   </section>
+
+   <section class="related-section">
+     <div class="related-title-row"><div><span class="product-kicker">PARA SUA PROPRIEDADE</span><h2>Você também pode gostar</h2></div><a href="index.html#produtos">Ver todo o catálogo <i class="mi">arrow_forward</i></a></div>
+     <div class="related-grid">${relatedHtml}</div>
+   </section>`;
+
+ const quantityInput=document.getElementById('qty');
+ const totalOutput=document.getElementById('product-total');
+ const formatMoney=value=>Number(value).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+ function updateTotal(){
+   const quantity=Math.max(1,parseInt(quantityInput.value||'1',10)||1);
+   totalOutput.textContent=formatMoney(p.preco*quantity);
+ }
+ document.querySelectorAll('[data-quantity]').forEach(button=>button.addEventListener('click',()=>{
+   const delta=Number(button.dataset.quantity);
+   quantityInput.value=Math.max(1,(parseInt(quantityInput.value||'1',10)||1)+delta);
+   updateTotal();
+ }));
+ quantityInput.addEventListener('input',updateTotal);
+ quantityInput.addEventListener('change',()=>{
+   quantityInput.value=Math.max(1,parseInt(quantityInput.value||'1',10)||1);
+   updateTotal();
+ });
+ document.getElementById('buyButton').addEventListener('click',()=>{
+   const quantity=Math.max(1,parseInt(quantityInput.value||'1',10)||1);
+   location.href='pedido.html?produto='+encodeURIComponent(p.id)+'&q='+quantity;
+ });
+ const mainImage=document.getElementById('mainProductImage');
+ document.querySelectorAll('.gallery-thumb').forEach(button=>button.addEventListener('click',()=>{
+   mainImage.src=button.dataset.image;
+   document.querySelectorAll('.gallery-thumb').forEach(thumb=>{
+     const active=thumb===button;
+     thumb.classList.toggle('active',active);
+     thumb.setAttribute('aria-pressed',String(active));
+   });
+ }));
+ updateTotal();
+})();
+</script>
+</body>
+</html>
