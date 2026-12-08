@@ -17,7 +17,7 @@
         <span class="admin-mark">CF</span>
         <span><strong>Campo Forte <em>Agro</em></strong><small>Área de atendimento</small></span>
       </a>
-      <a class="logout" href="../api/logout.php">Sair <span aria-hidden="true">↗</span></a>
+      <a class="logout" id="logout" href="#">Sair <span aria-hidden="true">↗</span></a>
     </header>
 
     <main class="admin-main">
@@ -58,7 +58,9 @@
     </main>
   </div>
 
-<script>
+<script type="module">
+import { getSupabaseClient, invokeFunction } from '../js/supabase-client.js';
+
 let pedidos = [];
 
 const esc = value => String(value ?? '').replace(/[&<>"']/g, char => ({
@@ -76,17 +78,26 @@ const statusNames = {
 
 async function check() {
   try {
-    const response = await fetch('../api/admin-pedidos.php');
-    if (response.status === 401) {
+    const client = getSupabaseClient();
+    const { data: sessionData, error: sessionError } = await client.auth.getSession();
+    if (sessionError) throw sessionError;
+    if (!sessionData.session) {
       showLogin();
       return;
     }
-    const result = await response.json();
-    if (!response.ok || !result.success) throw new Error(result.message || 'Não foi possível carregar os pedidos.');
+    const result = await invokeFunction('admin-orders', { method: 'GET' });
+    if (!result.success) throw new Error(result.message || 'Não foi possível carregar os pedidos.');
     pedidos = Array.isArray(result.pedidos) ? result.pedidos : [];
     showDashboard();
     render();
   } catch (error) {
+    if (error.status === 401 || error.status === 403) {
+      try {
+        await getSupabaseClient().auth.signOut();
+      } catch (signOutError) {
+        console.error('Não foi possível encerrar a sessão sem permissão:', signOutError);
+      }
+    }
     showLogin(error.message || 'Não foi possível conectar ao painel.');
   }
 }
@@ -113,8 +124,8 @@ function showLogin(message = '') {
           <p class="eyebrow">ÁREA RESTRITA</p>
           <h2>Entrar no painel</h2>
           <p class="login-intro">Use suas credenciais de administrador.</p>
-          <label for="username">Usuário</label>
-          <input id="username" name="usuario" autocomplete="username" required placeholder="Seu usuário">
+          <label for="email">E-mail</label>
+          <input id="email" name="email" type="email" autocomplete="username" required placeholder="Seu e-mail">
           <label for="password">Senha</label>
           <input id="password" name="senha" type="password" autocomplete="current-password" required placeholder="Sua senha">
           <p class="login-error" id="loginError" role="alert">${esc(message)}</p>
@@ -131,13 +142,13 @@ function showLogin(message = '') {
     button.disabled = true;
     error.textContent = '';
     try {
-      const response = await fetch('../api/login.php', {
-        method: 'POST',
-        headers: {'Content-Type': 'application/json'},
-        body: JSON.stringify(Object.fromEntries(new FormData(event.currentTarget)))
+      const formData = new FormData(event.currentTarget);
+      const { error: authError } = await getSupabaseClient().auth.signInWithPassword({
+        email: String(formData.get('email') || ''),
+        password: String(formData.get('senha') || '')
       });
-      if (!response.ok) throw new Error('Usuário ou senha inválidos.');
-      location.reload();
+      if (authError) throw new Error('E-mail ou senha inválidos.');
+      await check();
     } catch (reason) {
       error.textContent = reason.message || 'Não foi possível entrar.';
       button.disabled = false;
@@ -170,7 +181,7 @@ function render() {
   document.getElementById('orders').innerHTML = filtered.length ? filtered.map(order => {
     const phone = String(order.telefone || '').replace(/\D/g, '');
     const message = encodeURIComponent(`Olá ${order.nome}, aqui é da Campo Forte Agro. Estou entrando em contato sobre seu pedido ${order.codigo} de ${order.produto_nome}.`);
-    const created = order.criado_em ? new Date(String(order.criado_em).replace(' ', 'T')).toLocaleString('pt-BR') : '';
+    const created = order.criado_em ? new Date(order.criado_em).toLocaleString('pt-BR') : '';
     return `
       <article class="order-card">
         <div class="order-topline">
@@ -196,7 +207,7 @@ function render() {
           <a class="action-whatsapp" href="https://wa.me/${phone}?text=${message}" target="_blank" rel="noopener">Chamar no WhatsApp <span aria-hidden="true">↗</span></a>
           <a class="action-call" href="tel:${encodeURIComponent(order.telefone || '')}">Ligar</a>
           <label class="status-select-label">Andamento
-            <select onchange="changeStatus(${Number(order.id)}, this.value)" aria-label="Alterar status do pedido ${esc(order.codigo)}">
+            <select data-order-id="${Number(order.id)}" aria-label="Alterar status do pedido ${esc(order.codigo)}">
               <option value="">Alterar status</option>
               ${Object.entries(statusNames).map(([value, name]) =>
                 `<option value="${value}" ${value === order.status ? 'selected' : ''}>${name}</option>`
@@ -211,13 +222,8 @@ function render() {
 async function changeStatus(id, status) {
   if (!status) return;
   try {
-    const response = await fetch('../api/admin-pedidos.php', {
-      method: 'PATCH',
-      headers: {'Content-Type': 'application/json'},
-      body: JSON.stringify({id, status})
-    });
-    const result = await response.json();
-    if (!response.ok || !result.success) throw new Error(result.message || 'Não foi possível alterar o status.');
+    const result = await invokeFunction('admin-orders', { method: 'PATCH', body: { id, status } });
+    if (!result.success) throw new Error(result.message || 'Não foi possível alterar o status.');
     await check();
   } catch (error) {
     alert(error.message || 'Não foi possível alterar o status.');
@@ -226,6 +232,21 @@ async function changeStatus(id, status) {
 
 document.getElementById('search').addEventListener('input', render);
 document.getElementById('status').addEventListener('change', render);
+document.getElementById('orders').addEventListener('change', event => {
+  const select = event.target.closest('select[data-order-id]');
+  if (select) changeStatus(Number(select.dataset.orderId), select.value);
+});
+document.getElementById('logout').addEventListener('click', async event => {
+  event.preventDefault();
+  try {
+    const { error } = await getSupabaseClient().auth.signOut();
+    if (error) throw error;
+    pedidos = [];
+    showLogin();
+  } catch (error) {
+    alert(error.message || 'Não foi possível encerrar a sessão.');
+  }
+});
 check();
 </script>
 </body>

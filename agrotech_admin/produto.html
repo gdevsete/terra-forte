@@ -22,12 +22,12 @@ s.parentNode.insertBefore(t,s)}(window, document,'script',
 fbq('init', '2844263302619726');
 fbq('track', 'PageView');
 </script>
-<noscript><img height="1" width="1" style="display:none"
-src="https://www.facebook.com/tr?id=2844263302619726&ev=PageView&noscript=1"
-/></noscript>
 <!-- End Meta Pixel Code -->
 </head>
 <body class="inner-page">
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=2844263302619726&ev=PageView&noscript=1"
+/></noscript>
 <header class="inner-header">
   <div class="inner-nav inner-main">
     <a href="index.html" class="inner-brand">
@@ -47,8 +47,8 @@ src="https://www.facebook.com/tr?id=2844263302619726&ev=PageView&noscript=1"
   <div id="product"></div>
 </main>
 
-<script src="js/produtos.js"></script>
-<script>
+<script type="module" src="js/produtos.js"></script>
+<script type="module">
 (function(){
  const id=new URLSearchParams(location.search).get('id');
  const p=window.PRODUTOS.find(x=>x.id===id);
@@ -114,7 +114,7 @@ src="https://www.facebook.com/tr?id=2844263302619726&ev=PageView&noscript=1"
            <label for="qty">Quantidade</label>
            <div class="qty-control">
              <button type="button" data-quantity="-1" aria-label="Diminuir quantidade">−</button>
-             <input id="qty" type="number" min="1" step="1" value="1" inputmode="numeric">
+             <input id="qty" type="number" min="1" max="1000" step="1" value="1" inputmode="numeric">
              <button type="button" data-quantity="1" aria-label="Aumentar quantidade">+</button>
            </div>
          </div>
@@ -141,22 +141,26 @@ src="https://www.facebook.com/tr?id=2844263302619726&ev=PageView&noscript=1"
  const quantityInput=document.getElementById('qty');
  const totalOutput=document.getElementById('product-total');
  const formatMoney=value=>Number(value).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+ function clampQuantity(value){
+   const parsed=parseInt(value||'1',10)||1;
+   return Math.min(1000,Math.max(1,parsed));
+ }
  function updateTotal(){
-   const quantity=Math.max(1,parseInt(quantityInput.value||'1',10)||1);
+   const quantity=clampQuantity(quantityInput.value);
    totalOutput.textContent=formatMoney(p.preco*quantity);
  }
  document.querySelectorAll('[data-quantity]').forEach(button=>button.addEventListener('click',()=>{
    const delta=Number(button.dataset.quantity);
-   quantityInput.value=Math.max(1,(parseInt(quantityInput.value||'1',10)||1)+delta);
+   quantityInput.value=clampQuantity((parseInt(quantityInput.value||'1',10)||1)+delta);
    updateTotal();
  }));
  quantityInput.addEventListener('input',updateTotal);
  quantityInput.addEventListener('change',()=>{
-   quantityInput.value=Math.max(1,parseInt(quantityInput.value||'1',10)||1);
+   quantityInput.value=clampQuantity(quantityInput.value);
    updateTotal();
  });
  document.getElementById('buyButton').addEventListener('click',()=>{
-   const quantity=Math.max(1,parseInt(quantityInput.value||'1',10)||1);
+   const quantity=clampQuantity(quantityInput.value);
    location.href='pedido.html?produto='+encodeURIComponent(p.id)+'&q='+quantity;
  });
  const mainImage=document.getElementById('mainProductImage');

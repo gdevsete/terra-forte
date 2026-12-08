@@ -2,8 +2,13 @@
 **/api/config.local.php
 **/.env
 **/.env.*
+!.env.example
 
 # Local/editor and operating-system files
 .DS_Store
 Thumbs.db
 .vscode/
+node_modules/
+dist/
+.vercel/
+.supabase/

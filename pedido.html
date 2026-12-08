@@ -22,12 +22,12 @@ s.parentNode.insertBefore(t,s)}(window, document,'script',
 fbq('init', '2844263302619726');
 fbq('track', 'PageView');
 </script>
-<noscript><img height="1" width="1" style="display:none"
-src="https://www.facebook.com/tr?id=2844263302619726&ev=PageView&noscript=1"
-/></noscript>
 <!-- End Meta Pixel Code -->
 </head>
 <body class="inner-page">
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=2844263302619726&ev=PageView&noscript=1"
+/></noscript>
 <header class="inner-header">
   <div class="inner-nav inner-main">
     <a href="index.html" class="inner-brand">
@@ -47,8 +47,10 @@ src="https://www.facebook.com/tr?id=2844263302619726&ev=PageView&noscript=1"
   <div id="app"></div>
 </main>
 
-<script src="js/produtos.js"></script>
-<script>
+<script type="module" src="js/produtos.js"></script>
+<script type="module">
+import { invokeFunction } from './js/supabase-client.js';
+
 const params=new URLSearchParams(location.search);
 const pid=params.get('produto');
 const p=window.PRODUTOS.find(x=>x.id===pid);
@@ -57,7 +59,8 @@ const app=document.getElementById('app');
 if(!p){
   app.innerHTML='<section class="inner-card success-card"><div class="success-icon"><i class="mi">error_outline</i></div><h1>Produto não informado</h1><p>Volte ao catálogo e escolha um produto para solicitar seu pedido.</p><div class="success-actions"><a href="index.html">Voltar ao catálogo</a></div></section>';
 }else{
-  const initialQty=Math.max(1,parseInt(params.get('q')||1,10));
+  const requestedQty=Number.parseInt(params.get('q')||'1',10);
+  const initialQty=Number.isFinite(requestedQty)?Math.min(1000,Math.max(1,requestedQty)):1;
   if (typeof window.fbq === 'function') {
     fbq('track', 'InitiateCheckout', {
       content_ids: [String(p.id)], content_name: p.nome, content_type: 'product',
@@ -96,7 +99,7 @@ if(!p){
 
             <h2 class="form-section-title">Pedido</h2>
             <div class="form-grid-new">
-              <div class="form-field"><label>Quantidade <span class="required">*</span></label><input id="quantidade" name="quantidade" type="number" min="1" required value="${initialQty}"></div>
+              <div class="form-field"><label>Quantidade <span class="required">*</span></label><input id="quantidade" name="quantidade" type="number" min="1" max="1000" required value="${initialQty}"></div>
               <div class="form-field"><label>Forma de pagamento</label><select name="pagamento"><option>Pagamento na entrega</option><option>Pix</option><option>Cartão</option><option>Dinheiro</option></select></div>
               <div class="form-field full"><label>Observações / informações adicionais</label><textarea name="observacoes" placeholder="Digite alguma informação que queira passar ao vendedor..."></textarea></div>
             </div>
@@ -186,29 +189,25 @@ if(!p){
     const fd=new FormData(e.target);
     const data=Object.fromEntries(fd.entries());
     data.produto_id=p.id;
-    data.produto_nome=p.nome;
-    data.preco_unitario=p.preco;
-    data.total=(p.preco*Number(data.quantidade)).toFixed(2);
     data.meta_event_id = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : ('lead_'+Date.now()+'_'+Math.random().toString(16).slice(2));
     data.event_source_url = window.location.href;
     data.fbp = (document.cookie.match(/(?:^|; )_fbp=([^;]+)/) || [])[1] || '';
     data.fbc = (document.cookie.match(/(?:^|; )_fbc=([^;]+)/) || [])[1] || '';
     try{
-      const r=await fetch('api/pedidos.php',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
-      const j=await r.json();
-      if(!r.ok||!j.success) throw new Error(j.message||'Não foi possível enviar o pedido.');
+      const result=await invokeFunction('create-order',{body:data});
+      if(!result.success) throw new Error(result.message||'Não foi possível enviar o pedido.');
       if (typeof window.fbq === 'function') {
         fbq('track', 'Lead', {
-          content_ids: [String(p.id)], content_name: p.nome, content_type: 'product',
-          value: Number(data.total), currency: 'BRL', order_code: j.codigo
-        }, {eventID: data.meta_event_id});
+          content_ids: [String(result.produto_id)], content_name: result.produto_nome, content_type: 'product',
+          value: Number(result.total), currency: 'BRL', order_code: result.codigo
+        }, {eventID: result.event_id});
       }
       app.innerHTML=`
         <section class="inner-card success-card">
           <div class="success-icon"><i class="mi">check</i></div>
           <h1>Obrigado pelo seu pedido!</h1>
           <p>Recebemos todos os seus dados com sucesso.</p>
-          <div class="order-code-box">${j.codigo}</div>
+          <div class="order-code-box">${result.codigo}</div>
           <p class="success-note"><strong>Agora é com a nossa equipe.</strong><br>Um dos nossos vendedores entrará em contato com você em breve para confirmar os detalhes, tirar qualquer dúvida e formalizar seu pedido.</p>
           <div class="success-actions">
             <a href="index.html">Voltar ao catálogo</a>
